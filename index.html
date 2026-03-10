@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zuper Bundling - Paket Hemat Buat Microstocker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        bg: '#050a18',
+                        'bg-elevated': '#0a1628',
+                        fg: '#f0f4ff',
+                        muted: '#8899b3',
+                        accent: '#00d4aa',
+                        'accent-glow': '#00ffcc',
+                        card: 'rgba(15, 30, 60, 0.6)',
+                        border: 'rgba(100, 140, 200, 0.15)',
+                        indigo: {
+                            deep: '#1a237e',
+                            glow: '#3949ab',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #050a18;
+            color: #f0f4ff;
+        }
+        
+        /* Glassmorphism Base */
+        .glass {
+            background: rgba(15, 35, 70, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(100, 160, 255, 0.1);
+        }
+        
+        .glass-intense {
+            background: rgba(20, 45, 90, 0.7);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(100, 180, 255, 0.2);
+        }
+        
+        /* Holographic Effect */
+        .holographic {
+            background: linear-gradient(
+                135deg,
+                rgba(0, 212, 170, 0.15) 0%,
+                rgba(57, 73, 171, 0.15) 50%,
+                rgba(0, 150, 255, 0.15) 100%
+            );
+            position: relative;
+        }
+        
+        .holographic::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(0, 255, 200, 0.05) 50%,
+                transparent 70%
+            );
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+        
+        /* Floating Orbs Background */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(57, 73, 171, 0.8), transparent);
+            top: -100px;
+            right: -150px;
+            animation: float1 15s ease-in-out infinite;
+        }
+        
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 180, 150, 0.6), transparent);
+            bottom: 20%;
+            left: -100px;
+            animation: float2 18s ease-in-out infinite;
+        }
+        
+        .orb-3 {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(0, 100, 200, 0.5), transparent);
+            top: 50%;
+            right: -80px;
+            animation: float3 20s ease-in-out infinite;
+        }
+        
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, 50px) scale(1.1); }
+        }
+        
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, -30px) scale(1.05); }
+        }
+        
+        @keyframes float3 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-20px, 40px); }
+        }
+        
+        /* Grid Pattern Overlay */
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(100, 160, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 160, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        /* CTA Button */
+        .cta-btn {
+            background: linear-gradient(135deg, #00d4aa 0%, #00a388 100%);
+            color: #050a18 !important;
+            font-weight: 700;
+            text-decoration: none !important;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+        
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .cta-btn:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 212, 170, 0.4);
+        }
+        
+        .cta-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Secondary Button */
+        .btn-secondary {
+            background: rgba(57, 73, 171, 0.3);
+            border: 1px solid rgba(100, 160, 255, 0.3);
+            color: #f0f4ff !important;
+            text-decoration: none !important;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(57, 73, 171, 0.5);
+            border-color: rgba(100, 180, 255, 0.5);
+        }
+        
+        /* Sticky CTA Mobile */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .sticky-cta.visible {
+            transform: translateY(0);
+        }
+        
+        @media (min-width: 768px) {
+            .sticky-cta {
+                display: none;
+            }
+        }
+        
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Stagger delays */
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        .delay-400 { transition-delay: 0.4s; }
+        
+        /* Price Strike */
+        .price-strike {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .price-strike::after {
+            content: '';
+            position: absolute;
+            left: -5%;
+            top: 50%;
+            width: 110%;
+            height: 2px;
+            background: #ff6b6b;
+            transform: rotate(-8deg);
+        }
+        
+        /* Countdown Box */
+        .countdown-box {
+            background: linear-gradient(135deg, rgba(57, 73, 171, 0.4) 0%, rgba(30, 45, 100, 0.6) 100%);
+            border: 1px solid rgba(100, 160, 255, 0.2);
+        }
+        
+        /* Feature Card Hover */
+        .feature-card {
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 212, 170, 0.3);
+        }
+        
+        /* Comparison Table */
+        .comparison-row {
+            transition: background 0.2s ease;
+        }
+        
+        .comparison-row:hover {
+            background: rgba(57, 73, 171, 0.2);
+        }
+        
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Focus States */
+        button:focus-visible, a:focus-visible {
+            outline: 2px solid #00d4aa;
+            outline-offset: 2px;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0a1628;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(57, 73, 171, 0.5);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(57, 73, 171, 0.7);
+        }
+        
+        /* 3D Text Effect */
+        .text-3d {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: -2px;
+            /* Extra thick 3D extrusion */
+            text-shadow: 
+                0 1px 0 #00d4aa,
+                0 2px 0 #00c29b,
+                0 3px 0 #00b08d,
+                0 4px 0 #009e7e,
+                0 5px 0 #008c70,
+                0 6px 0 #007a61,
+                0 7px 0 #006853,
+                0 8px 0 #005644,
+                0 9px 0 #004436,
+                0 10px 0 #003328,
+                0 12px 15px rgba(0,0,0,0.6),
+                0 20px 30px rgba(0,0,0,0.8),
+                0 0 40px rgba(0, 212, 170, 0.5);
+            transition: transform 0.3s ease, text-shadow 0.3s ease;
+            display: inline-block;
+            transform: perspective(600px) rotateX(15deg);
+        }
+
+        .text-3d:hover {
+            transform: perspective(600px) rotateX(15deg) translateY(-8px);
+            text-shadow: 
+                0 1px 0 #00d4aa,
+                0 2px 0 #00c29b,
+                0 3px 0 #00b08d,
+                0 4px 0 #009e7e,
+                0 5px 0 #008c70,
+                0 6px 0 #007a61,
+                0 7px 0 #006853,
+                0 8px 0 #005644,
+                0 9px 0 #004436,
+                0 10px 0 #003328,
+                0 11px 0 #00211a,
+                0 12px 0 #00110d,
+                0 15px 20px rgba(0,0,0,0.7),
+                0 25px 40px rgba(0,0,0,0.9),
+                0 0 50px rgba(0, 212, 170, 0.7);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Background Elements -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="absolute inset-0 grid-pattern"></div>
+    </div>
+    
+    <!-- Main Content -->
+    <main class="relative w-full min-h-screen">
+        
+        <!-- HERO SECTION -->
+        <section class="w-full py-12 px-4 md:py-20 md:px-6">
+            <div class="max-w-2xl mx-auto text-center">
+                <!-- Badge -->
+                <div class="reveal inline-flex items-center gap-2 glass px-4 py-2 rounded-full mb-6">
+                    <span class="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
+                    <span class="text-sm text-muted font-medium">Promo Terbatas untuk 100 Pembeli Pertama</span>
+                </div>
+                
+                <!-- Headline -->
+                <div class="reveal delay-100 mb-6 relative z-10">
+                    <h1 class="text-3d text-5xl md:text-7xl lg:text-[6rem] uppercase leading-none">
+                        ZUPER BUNDLING
+                    </h1>
+                </div>
+                
+                <h2 class="reveal delay-150 font-display text-2xl md:text-3xl font-bold leading-tight mb-6">
+                    Saatnya Kejar Dollarsmu,<br>
+                    <span class="bg-gradient-to-r from-accent via-cyan-300 to-blue-400 bg-clip-text text-transparent">
+                        Dengan Paket Zuper Hemat !
+                    </span>
+                </h2>
+                
+                <!-- Subheadline -->
+                <p class="reveal delay-200 text-lg md:text-xl text-muted mb-8 max-w-xl mx-auto leading-relaxed">
+                    12 Produk dalam 1 Paket. Dari riset, generate AI, upscale, sampai auto-metadata. 
+                    Semua yang Anda butuhkan untuk scaling portofolio microstock—tanpa beli eceran yang bikin kantong jebol.
+                </p>
+                
+                <!-- Hero CTA -->
+                <div class="reveal delay-300 flex flex-col sm:flex-row gap-4 justify-center items-center mb-10">
+                    <a href="#pricing" class="cta-btn px-8 py-4 rounded-xl text-lg font-display w-full sm:w-auto text-center">
+                        Ambil Paket Sekarang
+                    </a>
+                    <a href="#contents" class="btn-secondary px-6 py-4 rounded-xl w-full sm:w-auto text-center">
+                        Lihat Isi Paket
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- THE SOLUTION - 3 REASON WHY -->
+        <section id="contents" class="w-full py-14 px-4 md:px-6 relative">
+            <div class="absolute inset-0 holographic"></div>
+            <div class="relative max-w-2xl mx-auto">
+                <div class="reveal text-center mb-12">
+                    <span class="inline-block text-accent font-display font-semibold text-sm tracking-wider uppercase mb-3">The Solution</span>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">
+                        Kenapa Zuper Bundling?
+                    </h2>
+                    <p class="text-muted max-w-lg mx-auto">Bukan sekadar kumpulan produk. Ini sistem yang dirancang untuk satu tujuan: scaling portofolio Anda.</p>
+                </div>
+                
+                <!-- Reason 1 -->
+                <div class="reveal delay-100 glass-intense rounded-3xl p-6 md:p-8 mb-6">
+                    <div class="flex items-start gap-4 mb-5">
+                        <div class="flex-shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-accent to-cyan-500 flex items-center justify-center">
+                            <span class="font-display font-bold text-2xl text-bg">1</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl md:text-2xl font-bold mb-1">Satu Investasi, Sistem Lengkap</h3>
+                            <p class="text-muted text-sm">Tidak ada lagi beli eceran yang menguras kantong</p>
+                        </div>
+                    </div>
+                    <p class="text-muted leading-relaxed mb-5">
+                        Anda mendapatkan 12 produk dalam satu paket: e-book panduan lengkap, tools AI generator, software EkoVid Pro untuk upscale berkualitas, hingga script auto-metadata. 
+                        <strong class="text-fg">Semua dirancang bekerja bersama, bukan terpisah-pisah.</strong>
+                    </p>
+                    <div class="flex items-center gap-3 p-3 rounded-xl bg-bg/50">
+                        <svg class="w-5 h-5 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-sm">Hemat hingga <strong class="text-accent">Rp 3.247.000</strong> dibanding beli eceran</span>
+                    </div>
+                </div>
+                
+                <!-- Reason 2 -->
+                <div class="reveal delay-200 glass-intense rounded-3xl p-6 md:p-8 mb-6">
+                    <div class="flex items-start gap-4 mb-5">
+                        <div class="flex-shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center">
+                            <span class="font-display font-bold text-2xl text-white">2</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl md:text-2xl font-bold mb-1">Workflow Terintegrasi dari Hulu ke Hilir</h3>
+                            <p class="text-muted text-sm">Riset → Generate → Upscale → Upload Otomatis</p>
+                        </div>
+                    </div>
+                    <p class="text-muted leading-relaxed mb-5">
+                        Bayangkan: Anda riset niche, generate dengan AI, upscale dengan EkoVid Pro untuk kualitas 4K, lalu upload otomatis ke Shutterstock, Adobe Stock, Vecteezy, dan Dreamstime dengan metadata yang terisi sendiri. 
+                        <strong class="text-fg">Semua dalam satu alur yang mulus.</strong>
+                    </p>
+                    <div class="flex items-center gap-3 p-3 rounded-xl bg-bg/50">
+                        <svg class="w-5 h-5 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-sm">Upload <strong class="text-accent">ratusan aset per hari</strong> tanpa keriting jari</span>
+                    </div>
+                </div>
+                
+                <!-- Reason 3 -->
+                <div class="reveal delay-300 glass-intense rounded-3xl p-6 md:p-8">
+                    <div class="flex items-start gap-4 mb-5">
+                        <div class="flex-shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center">
+                            <span class="font-display font-bold text-2xl text-white">3</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl md:text-2xl font-bold mb-1">Scaling Cepat, Aset Membengkak</h3>
+                            <p class="text-muted text-sm">Horizontal scaling tanpa batas</p>
+                        </div>
+                    </div>
+                    <p class="text-muted leading-relaxed mb-5">
+                        Dengan sistem otomatis, Anda fokus pada strategi, bukan pekerjaan repetitif. Bangun cabang niche baru dengan cepat. Perbanyak aset berkualitas tanpa terjebak teknis. 
+                        <strong class="text-fg">Ini cara kerja microstocker profesional di era AI.</strong>
+                    </p>
+                    <div class="flex items-center gap-3 p-3 rounded-xl bg-bg/50">
+                        <svg class="w-5 h-5 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-sm">Waktu untuk <strong class="text-accent">Build Asset, Enjoy Life</strong></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- PRODUCT CONTENTS -->
+        <section class="w-full py-14 px-4 md:px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="reveal text-center mb-12">
+                    <h2 class="font-display text-2xl md:text-3xl font-bold mb-3">12 Senjata Rahasia Anda</h2>
+                    <p class="text-muted">Desain visual premium, klik "Lihat Detail" untuk membaca spesifikasi lengkap tiap produk.</p>
+                </div>
+                
+                <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-5">
+                    
+                    <!-- Item 1 -->
+                    <div class="feature-card glass rounded-2xl p-5 flex flex-col h-full relative group transition-all hover:bg-white/[0.02]">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center flex-shrink-0 border border-purple-500/20">
+                                <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <span class="inline-block px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-muted uppercase tracking-wider mb-2">E-Book</span>
+                                <h4 class="font-display font-bold text-base leading-snug group-hover:text-accent transition-colors">BUAT PEMULA Yang Pengen Belajar Microstock</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
+                            <div class="font-semibold text-fg">Rp 155.000</div>
+                            <a href="https://ekodwilistianto.github.io/ebookPITDR/" target="_blank" class="text-xs text-accent hover:text-accent-glow flex items-center gap-1 transition-colors">Lihat Detail <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 2 -->
+                    <div class="feature-card glass rounded-2xl p-5 flex flex-col h-full relative group transition-all hover:bg-white/[0.02]">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/20 to-yellow-500/20 flex items-center justify-center flex-shrink-0 border border-orange-500/20">
+                                <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <span class="inline-block px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-muted uppercase tracking-wider mb-2">Data & Riset</span>
+                                <h4 class="font-display font-bold text-base leading-snug group-hover:text-accent transition-colors">Data Riset Microstock (Nyetok Jangan Asal, Pakai Data!)</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
+                            <div class="font-semibold text-fg">Rp 355.000</div>
+                            <a href="https://ekodwilistianto.github.io/datarisetmicrostock/" target="_blank" class="text-xs text-accent hover:text-accent-glow flex items-center gap-1 transition-colors">Lihat Detail <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="feature-card glass rounded-2xl p-5 flex flex-col h-full relative group transition-all hover:bg-white/[0.02]">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/20 to-blue-500/20 flex items-center justify-center flex-shrink-0 border border-indigo-500/20">
+                                <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <span class="inline-block px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-muted uppercase tracking-wider mb-2">Course / Guide</span>
+                                <h4 class="font-display font-bold text-base leading-snug group-hover:text-accent transition-colors">Selling PSD Mockups with AI on Microstock</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
+                            <div class="font-semibold text-fg">Rp 299.000</div>
+                            <a href="https://ekodwilistianto.github.io/PSDMockupCourse/" target="_blank" class="text-xs text-accent hover:text-accent-glow flex items-center gap-1 transition-colors">Lihat Detail <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="feature-card glass rounded-2xl p-5 flex flex-col h-full relative group transition-all hover:bg-white/[0.02]">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center flex-shrink-0 border border-purple-500/20">
+                                <svg class="w-6 h-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <span class="inline-block px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-muted uppercase tracking-wider mb-2">E-Book</span>
+                                <h4 class="font-display font-bold text-base leading-snug group-hover:text-accent transition-colors">Google Hack for Shutterstock Contributor</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
+                            <div class="font-semibold text-fg">Rp 99.000</div>
+                            <a href="https://ekodwilistianto.github.io/ebookshutterstockgghack/" target="_blank" class="text-xs text-accent hover:text-accent-glow flex items-center gap-1 transition-colors">Lihat Detail <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="feature-card glass rounded-2xl p-5 flex flex-col h-full relative group transition-all hover:bg-white/[0.02]">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center flex-shrink-0 border border-purple-500/20">
+                                <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <span class="inline-block px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-muted uppercase tracking-wider mb-2">E-Book</span>
+                                <h4 class="font-display font-bold text-base leading-snug group-hover:text-accent transition-colors">100+ Pertanyaan Microstocker Terjawab</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
+                            <div class="font-semibold text-fg">Rp 99.000</div>
+                            <a href="https://ekodwilistianto.github.io/ebook100pertanyaanmicrostocker/" target="_blank" class="text-xs text-accent hover:text-accent-glow flex items-center gap-1 transition-colors">Lihat Detail <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a>
+                        </div>
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div class="feature-card glass rounded-2xl p-5 flex flex-col h-full relative group transition-all hover:bg-white/[0.02]">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center flex-shrink-0 border border-cyan-500/20">
+                                <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <span class="inline-block px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-muted uppercase tracking-wider mb-2">Tools</span>
+                                <h4 class="font-display font-bold text-base leading-snug group-hover:text-accent transition-colors">Master Prompting Pro - Generator Prompt AI</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
+                            <div class="font-semibold text-fg">Rp 155.000</div>
+                            <a href="https://ekodwilistianto.github.io/masterprompting/" target="_blank" class="text-xs text-accent hover:text-accent-glow flex items-center gap-1 transition-colors">Lihat Detail <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a>
+                        </div>
+                    </div>
+
+                    <!-- Item 7 -->
+                    <div class="feature-card glass rounded-2xl p-5 flex flex-col h-full relative group transition-all hover:bg-white/[0.02]">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center flex-shrink-0 border border-blue-500/20">
+                                <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <span class="inline-block px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-muted uppercase tracking-wider mb-2">Automasi AI</span>
+                                <h4 class="font-display font-bold text-base leading-snug group-hover:text-accent transition-colors">Tools Buat Video & Gambar AI Tanpa Batas</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
+                            <div class="font-semibold text-fg">Rp 255.000</div>
+                            <a href="https://ekodwilistianto.github.io/metaiaautomator/" target="_blank" class="text-xs text-accent hover:text-accent-glow flex items-center gap-1 transition-colors">Lihat Detail <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a>
+                        </div>
+                    </div>
+
+                    <!-- Item 8 -->
+                    <div class="feature-card glass rounded-2xl p-5 flex flex-col h-full relative group transition-all hover:bg-white/[0.02]">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-accent/20 flex items-center justify-center flex-shrink-0 border border-accent/20">
+                                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <span class="inline-block px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-muted uppercase tracking-wider mb-2">Software</span>
+                                <h4 class="font-display font-bold text-base leading-snug group-hover:text-accent transition-colors">EkoVid Pro - AI Video Upscaler</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
+                            <div class="font-semibold text-fg">Rp 355.000</div>
+                            <a href="https://ekodwilistianto.github.io/ekovidpro/" target="_blank" class="text-xs text-accent hover:text-accent-glow flex items-center gap-1 transition-colors">Lihat Detail <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a>
+                        </div>
+                    </div>
+
+                    <!-- Item 9 -->
+                    <div class="feature-card glass rounded-2xl p-5 flex flex-col h-full relative group transition-all hover:bg-white/[0.02]">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 flex items-center justify-center flex-shrink-0 border border-emerald-500/20">
+                                <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <span class="inline-block px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-muted uppercase tracking-wider mb-2">Script / Automasi</span>
+                                <h4 class="font-display font-bold text-base leading-snug group-hover:text-accent transition-colors">Auto Metadata Adobe Stock</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
+                            <div class="font-semibold text-fg">Rp 255.000</div>
+                            <a href="https://ekodwilistianto.github.io/autometadataadobe/" target="_blank" class="text-xs text-accent hover:text-accent-glow flex items-center gap-1 transition-colors">Lihat Detail <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a>
+                        </div>
+                    </div>
+
+                    <!-- Item 10 -->
+                    <div class="feature-card glass rounded-2xl p-5 flex flex-col h-full relative group transition-all hover:bg-white/[0.02]">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 flex items-center justify-center flex-shrink-0 border border-emerald-500/20">
+                                <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <span class="inline-block px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-muted uppercase tracking-wider mb-2">Script / Automasi</span>
+                                <h4 class="font-display font-bold text-base leading-snug group-hover:text-accent transition-colors">Auto Metadata Shutterstock</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
+                            <div class="font-semibold text-fg">Rp 255.000</div>
+                            <a href="https://ekodwilistianto.github.io/autometadatashutterstock/" target="_blank" class="text-xs text-accent hover:text-accent-glow flex items-center gap-1 transition-colors">Lihat Detail <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a>
+                        </div>
+                    </div>
+
+                    <!-- Item 11 -->
+                    <div class="feature-card glass rounded-2xl p-5 flex flex-col h-full relative group transition-all hover:bg-white/[0.02]">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 flex items-center justify-center flex-shrink-0 border border-emerald-500/20">
+                                <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <span class="inline-block px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-muted uppercase tracking-wider mb-2">Script / Automasi</span>
+                                <h4 class="font-display font-bold text-base leading-snug group-hover:text-accent transition-colors">Auto Metadata Vecteezy</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
+                            <div class="font-semibold text-fg">Rp 255.000</div>
+                            <a href="https://ekodwilistianto.github.io/autometadatavecteezy/" target="_blank" class="text-xs text-accent hover:text-accent-glow flex items-center gap-1 transition-colors">Lihat Detail <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a>
+                        </div>
+                    </div>
+
+                    <!-- Item 12 -->
+                    <div class="feature-card glass rounded-2xl p-5 flex flex-col h-full relative group transition-all hover:bg-white/[0.02]">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 flex items-center justify-center flex-shrink-0 border border-emerald-500/20">
+                                <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                            </div>
+                            <div class="flex-1">
+                                <span class="inline-block px-2 py-1 bg-white/5 rounded text-[10px] font-medium text-muted uppercase tracking-wider mb-2">Script / Automasi</span>
+                                <h4 class="font-display font-bold text-base leading-snug group-hover:text-accent transition-colors">Auto Metadata Dreamstime</h4>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-border/50">
+                            <div class="font-semibold text-fg">Rp 255.000</div>
+                            <a href="https://ekodwilistianto.github.io/autometadatadreamstime/" target="_blank" class="text-xs text-accent hover:text-accent-glow flex items-center gap-1 transition-colors">Lihat Detail <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <!-- OBJECTION HANDLING -->
+        <section class="w-full py-14 px-4 md:px-6">
+            <div class="max-w-2xl mx-auto">
+                <div class="reveal text-center mb-10">
+                    <h2 class="font-display text-2xl md:text-3xl font-bold mb-3">Jawaban untuk Keraguan Anda</h2>
+                    <p class="text-muted">Wajar kalau masih ada keraguan. Mari kita bahas.</p>
+                </div>
+                
+                <!-- FAQ Items -->
+                <div class="space-y-4">
+                    <div class="reveal delay-100 glass rounded-2xl overflow-hidden">
+                        <button class="faq-toggle w-full text-left p-5 flex items-start gap-4" aria-expanded="false">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center">
+                                <span class="font-display font-bold text-accent">1</span>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold mb-1">"12 produk, takut pusing belajarnya..."</h4>
+                                <p class="text-sm text-muted">Klik untuk lihat jawaban</p>
+                            </div>
+                            <svg class="w-5 h-5 text-muted transform transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="faq-content hidden px-5 pb-5">
+                            <div class="p-4 rounded-xl bg-bg/50 ml-12">
+                                <p class="text-sm text-muted leading-relaxed mb-3">
+                                    Tenang! Paket ini sudah dirancang <strong class="text-fg">berurutan (step-by-step)</strong>. Mulai dari e-book basic untuk pemula, cara riset, sampai penggunaan tools automasi.
+                                </p>
+                                <p class="text-sm text-muted leading-relaxed">
+                                    Anda tinggal ikuti panduannya selangkah demi selangkah. <strong class="text-accent">Tidak perlu jago IT</strong> untuk bisa pakai semua senjata ini.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reveal delay-200 glass rounded-2xl overflow-hidden">
+                        <button class="faq-toggle w-full text-left p-5 flex items-start gap-4" aria-expanded="false">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center">
+                                <span class="font-display font-bold text-accent">2</span>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold mb-1">"Pakai AI dan tools auto, aman nggak buat akun?"</h4>
+                                <p class="text-sm text-muted">Klik untuk lihat jawaban</p>
+                            </div>
+                            <svg class="w-5 h-5 text-muted transform transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="faq-content hidden px-5 pb-5">
+                            <div class="p-4 rounded-xl bg-bg/50 ml-12">
+                                <p class="text-sm text-muted leading-relaxed mb-3">
+                                    Aman! Semua tools yang didevelop oleh ekodwilistianto.com sudah <strong class="text-fg">approved di Chrome Web Store</strong>.
+                                </p>
+                                <p class="text-sm text-muted leading-relaxed">
+                                    Ekstensi kami telah direview langsung oleh tim Google, sehingga <strong class="text-accent">terbukti aman secara logika code-nya</strong> dan tidak membahayakan akun Anda.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- PRICING SECTION -->
+        <section id="pricing" class="w-full py-14 px-4 md:px-6 relative">
+            <div class="absolute inset-0 holographic"></div>
+            <div class="relative max-w-2xl mx-auto">
+                <!-- Countdown Timer -->
+                <div class="reveal text-center mb-8">
+                    <div class="inline-block glass-intense rounded-2xl p-4">
+                        <p class="text-sm text-muted mb-3">Promo berakhir dalam:</p>
+                        <div class="flex justify-center gap-3" id="countdown">
+                            <div class="countdown-box rounded-xl px-4 py-2 text-center min-w-[60px]">
+                                <div class="font-display text-2xl font-bold text-accent" id="hours">23</div>
+                                <div class="text-xs text-muted">Jam</div>
+                            </div>
+                            <div class="countdown-box rounded-xl px-4 py-2 text-center min-w-[60px]">
+                                <div class="font-display text-2xl font-bold text-accent" id="minutes">59</div>
+                                <div class="text-xs text-muted">Menit</div>
+                            </div>
+                            <div class="countdown-box rounded-xl px-4 py-2 text-center min-w-[60px]">
+                                <div class="font-display text-2xl font-bold text-accent" id="seconds">59</div>
+                                <div class="text-xs text-muted">Detik</div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-muted mt-3">Untuk 100 pembeli pertama</p>
+                    </div>
+                </div>
+                
+                <!-- Pricing Card -->
+                <div class="reveal delay-100 glass-intense rounded-3xl p-6 md:p-8 text-center">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 bg-accent/20 px-4 py-2 rounded-full mb-6">
+                        <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-sm font-semibold text-accent">Penawaran Terbatas</span>
+                    </div>
+                    
+                    <!-- Title -->
+                    <h3 class="font-display text-2xl md:text-3xl font-bold mb-2">Zuper Bundling</h3>
+                    <p class="text-muted mb-6">12 Produk Terintegrasi untuk Microstocker</p>
+                    
+                    <!-- Price -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-center gap-3 mb-2">
+                            <span class="price-strike text-xl text-muted">Rp 5.500.000</span>
+                            <span class="bg-red-500/20 text-red-400 text-xs font-semibold px-2 py-1 rounded">HEMAT 55%</span>
+                        </div>
+                        <div class="font-display text-4xl md:text-5xl font-bold">
+                            <span class="text-accent">Rp 2.500.000</span>
+                        </div>
+                        <p class="text-sm text-muted mt-2">Sekali bayar, akses selamanya</p>
+                    </div>
+                    
+                    <!-- CTA -->
+                    <a href="https://ekodwilistianto.com/ekodwi.id/758yod4yrg10/checkout?token=cGFyYW1zPSU1QiU1RCZiaWRfcHJpY2U9MCZxdHlfcHJvZD0xJnNlc3NpZD0mdG90YWxfcHJpY2U9JnRvdGFsX3VuaXQ9" target="_blank" class="cta-btn block w-full py-4 rounded-xl text-lg font-display mb-4">
+                        Beli Sekarang
+                    </a>
+                    
+                    <!-- Trust Micro-copy -->
+                    <div class="flex items-center justify-center gap-4 text-xs text-muted">
+                        <div class="flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                            <span>Pembayaran Aman</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            <span>Instant Download</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Scarcity -->
+                <div class="reveal delay-200 text-center mt-6">
+                    <div class="inline-flex items-center gap-2 text-sm">
+                        <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                        </svg>
+                        <span class="text-muted">Sisa Slot Promo: <strong class="text-fg" id="slots">23</strong> dari 100</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FINAL CTA -->
+        <section class="w-full py-14 px-4 md:px-6">
+            <div class="max-w-2xl mx-auto text-center">
+                <div class="reveal">
+                    <h2 class="font-display text-2xl md:text-3xl font-bold mb-4">
+                        Masih Mau Beli Eceran?
+                    </h2>
+                    <p class="text-muted mb-6 max-w-lg mx-auto">
+                        Masih Mau Beli Terpisah Dengan Harga Jauh Lebih Tinggi ?
+                    </p>
+                    <a href="https://ekodwilistianto.com/ekodwi.id/758yod4yrg10/checkout?token=cGFyYW1zPSU1QiU1RCZiaWRfcHJpY2U9MCZxdHlfcHJvZD0xJnNlc3NpZD0mdG90YWxfcHJpY2U9JnRvdGFsX3VuaXQ9" target="_blank" class="cta-btn inline-block px-8 py-4 rounded-xl text-lg font-display">
+                        Ambil Zuper Bundling Sekarang
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- COPYRIGHT -->
+        <div class="w-full py-6 px-4 text-center border-t border-border">
+            <p class="text-xs text-muted">2026 Zuper Bundling. All rights reserved.</p>
+        </div>
+    </main>
+    
+    <!-- STICKY CTA MOBILE -->
+    <div class="sticky-cta glass-intense p-4 md:hidden" id="stickyCta">
+        <div class="flex items-center justify-between gap-3">
+            <div>
+                <div class="text-xs text-muted">Promo Terbatas</div>
+                <div class="font-display font-bold text-accent">Rp 2.500.000</div>
+            </div>
+            <a href="https://ekodwilistianto.com/ekodwi.id/758yod4yrg10/checkout?token=cGFyYW1zPSU1QiU1RCZiaWRfcHJpY2U9MCZxdHlfcHJvZD0xJnNlc3NpZD0mdG90YWxfcHJpY2U9JnRvdGFsX3VuaXQ9" target="_blank" class="cta-btn px-6 py-3 rounded-xl font-display text-sm">
+                Beli Sekarang
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize variables first
+        let hours = 23;
+        let minutes = 59;
+        let seconds = 59;
+        let slotsLeft = 23;
+        
+        // DOM Elements - ensure they exist before use
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const slotsEl = document.getElementById('slots');
+        const stickyCta = document.getElementById('stickyCta');
+        
+        // Countdown Timer
+        function updateCountdown() {
+            seconds--;
+            if (seconds < 0) {
+                seconds = 59;
+                minutes--;
+                if (minutes < 0) {
+                    minutes = 59;
+                    hours--;
+                    if (hours < 0) {
+                        hours = 23;
+                        minutes = 59;
+                        seconds = 59;
+                    }
+                }
+            }
+            
+            if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+            if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+            if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+        
+        // Start countdown
+        setInterval(updateCountdown, 1000);
+        
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+        
+        revealElements.forEach(el => revealObserver.observe(el));
+        
+        // Sticky CTA on Scroll
+        let lastScroll = 0;
+        
+        function handleScroll() {
+            const currentScroll = window.pageYOffset;
+            
+            if (stickyCta) {
+                if (currentScroll > 500) {
+                    stickyCta.classList.add('visible');
+                } else {
+                    stickyCta.classList.remove('visible');
+                }
+            }
+            
+            lastScroll = currentScroll;
+        }
+        
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        
+        // FAQ Toggle
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('svg:last-child');
+                const isOpen = content.classList.contains('hidden') === false;
+                
+                // Close all others
+                document.querySelectorAll('.faq-content').forEach(c => {
+                    c.classList.add('hidden');
+                });
+                document.querySelectorAll('.faq-toggle svg:last-child').forEach(i => {
+                    i.style.transform = 'rotate(0deg)';
+                });
+                
+                // Toggle current
+                if (!isOpen) {
+                    content.classList.remove('hidden');
+                    if (icon) icon.style.transform = 'rotate(180deg)';
+                    this.setAttribute('aria-expanded', 'true');
+                } else {
+                    this.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Reduced motion check
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        
+        if (prefersReducedMotion.matches) {
+            document.querySelectorAll('.orb').forEach(orb => {
+                orb.style.animation = 'none';
+            });
+        }
+    </script>
+</body>
+</html>
